@@ -1,0 +1,186 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import RatingBadge from '../components/RatingBadge.jsx'
+import { IRRIGATION, SEASONS, SOILS, WATER, labelOf } from '../lib/options.js'
+import { rupees } from '../lib/format.js'
+
+const RISK_STYLE = {
+  low: 'bg-green-50 text-green-800 ring-green-200',
+  medium: 'bg-yellow-50 text-yellow-800 ring-yellow-200',
+  high: 'bg-red-50 text-red-800 ring-red-200',
+}
+
+const BAR_STYLE = { green: 'bg-green-500', yellow: 'bg-yellow-400', red: 'bg-red-500' }
+
+function loadLast() {
+  try {
+    return JSON.parse(sessionStorage.getItem('smartcrop_last'))
+  } catch {
+    return null
+  }
+}
+
+function Stat({ label, value, note }) {
+  return (
+    <div className="rounded-lg bg-stone-50 p-3">
+      <div className="text-xs text-stone-500">{label}</div>
+      <div className="font-semibold text-stone-800">{value}</div>
+      {note && <div className="text-xs text-stone-500">{note}</div>}
+    </div>
+  )
+}
+
+function NoFitNotice({ input, result }) {
+  if (result.feasibleCount > 0) return null
+  const counts = {}
+  for (const crop of result.results) {
+    for (const b of crop.blockers) counts[b.tag] = (counts[b.tag] || 0) + 1
+  }
+  const [topTag, topCount] = Object.entries(counts).sort((a, b) => b[1] - a[1])[0] ?? ['', 0]
+  const perAcre = Number(input.budget) / Number(input.areaAcres)
+
+  return (
+    <div className="rounded-lg bg-red-50 p-4 text-sm text-red-900 ring-1 ring-red-200">
+      <p className="font-semibold">No crop fits all your limits right now.</p>
+      {topTag && <p className="mt-1">Most common reason: {topTag} ({topCount} of {result.totalCrops} crops).</p>}
+      {topTag === 'Over budget' && (
+        <p className="mt-1">
+          Your budget is about {rupees(perAcre)} per acre. Each card shows how many acres your budget can cover,
+          or try a smaller area.
+        </p>
+      )}
+      {topTag === 'Wrong season' && <p className="mt-1">Try another season.</p>}
+      {topTag === 'Not enough water' && <p className="mt-1">Try a crop that needs less water, or add irrigation.</p>}
+      <p className="mt-1">The crops below are still ranked by score, so you can see the closest options.</p>
+    </div>
+  )
+}
+
+function CropCard({ crop }) {
+  const [open, setOpen] = useState(false)
+  const e = crop.economics
+
+  return (
+    <article className={`rounded-xl bg-white p-5 shadow-sm ring-1 ${crop.feasible ? 'ring-stone-200' : 'ring-red-200'}`}>
+      <div className="flex flex-wrap items-center gap-3">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-stone-100 font-bold text-stone-700">
+          {crop.rank}
+        </span>
+        <h2 className="text-lg font-bold">{crop.name}</h2>
+        <span className="text-lg font-semibold text-stone-600">{crop.score}/100</span>
+        <RatingBadge rating={crop.rating} label={crop.feasible ? undefined : 'Not possible now'} />
+        {crop.blockers.map((b) => (
+          <span key={b.key} className="rounded-full bg-red-600 px-2.5 py-0.5 text-xs font-semibold text-white">{b.tag}</span>
+        ))}
+      </div>
+
+      <p className="mt-3 text-sm text-stone-700">{crop.summary}</p>
+      {crop.blockers.length > 0 && (
+        <ul className="mt-2 space-y-1 text-sm text-red-700">
+          {crop.blockers.map((b) => <li key={b.key}>• {b.reason}</li>)}
+        </ul>
+      )}
+
+      <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <Stat label="Total cost" value={rupees(e.cost)} />
+        <Stat label="Expected income" value={rupees(e.revenue)} note={`${e.yieldQuintals} quintals × ${rupees(e.pricePerQuintal)}`} />
+        <Stat label="Expected profit" value={rupees(e.profit)} note={`₹${e.returnPerRupee} per ₹1 spent`} />
+        <Stat label="Profit range" value={`${rupees(e.profitLow)} to ${rupees(e.profitHigh)}`} note={`If price moves ±${e.priceSwingPct}%`} />
+      </div>
+
+      <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+        <span className="text-stone-500">Risks:</span>
+        {Object.entries(crop.risk).map(([key, r]) => (
+          <span key={key} title={r.reason} className={`rounded-full px-2 py-0.5 font-medium capitalize ring-1 ${RISK_STYLE[r.level]}`}>
+            {key}: {r.level}
+          </span>
+        ))}
+        <span className="text-stone-500">· About {crop.durationDays} days from sowing to harvest</span>
+      </div>
+
+      <button type="button" onClick={() => setOpen(!open)} className="mt-4 text-sm font-semibold text-green-700 hover:underline">
+        {open ? 'Hide details' : 'Why this score?'}
+      </button>
+
+      {open && (
+        <div className="mt-3 space-y-3">
+          {crop.factors.map((f) => (
+            <div key={f.key}>
+              <div className="flex items-baseline justify-between text-sm">
+                <span className="font-medium">{f.label} <span className="text-stone-400">(weight {f.weight})</span></span>
+                <span className="text-stone-600">{f.score}/100 → {f.points} points</span>
+              </div>
+              <div className="mt-1 h-2 rounded-full bg-stone-100">
+                <div className={`h-2 rounded-full ${BAR_STYLE[f.rating]}`} style={{ width: `${f.score}%` }} />
+              </div>
+              <p className="mt-1 text-xs text-stone-600">{f.reason}</p>
+            </div>
+          ))}
+          <ul className="space-y-1 rounded-lg bg-stone-50 p-3 text-xs text-stone-600">
+            {Object.entries(crop.risk).map(([key, r]) => (
+              <li key={key}><span className="font-semibold capitalize">{key} risk ({r.level}):</span> {r.reason}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </article>
+  )
+}
+
+export default function ResultsPage() {
+  const [last] = useState(loadLast)
+
+  if (!last?.result) {
+    return (
+      <div className="text-center">
+        <p className="text-stone-600">No results yet.</p>
+        <Link to="/farm" className="mt-4 inline-block font-semibold text-green-700 hover:underline">Enter your farm details</Link>
+      </div>
+    )
+  }
+
+  const { input, result } = last
+  const chips = [
+    `${labelOf(SOILS, input.soil)} soil`,
+    labelOf(SEASONS, input.season),
+    `${labelOf(WATER, input.water)} water`,
+    labelOf(IRRIGATION, input.irrigation),
+    `${input.areaAcres} acres`,
+    `Budget ${rupees(Number(input.budget))}`,
+  ]
+  if (input.village) chips.push(input.village)
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold">Crops for your farm</h1>
+          <p className="mt-1 text-stone-600">
+            {result.feasibleCount > 0
+              ? `${result.feasibleCount} of ${result.totalCrops} crops fit your farm. They are listed first, best score first.`
+              : `None of the ${result.totalCrops} crops fits all your limits.`}
+          </p>
+        </div>
+        <Link to="/farm" className="rounded-md bg-white px-4 py-2 text-sm font-semibold text-green-800 shadow-sm ring-1 ring-stone-300 hover:bg-stone-50">
+          Change farm details
+        </Link>
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        {chips.map((c) => (
+          <span key={c} className="rounded-full bg-green-50 px-3 py-1 text-sm text-green-800 ring-1 ring-green-200">{c}</span>
+        ))}
+      </div>
+
+      <NoFitNotice input={input} result={result} />
+
+      <p className="rounded-lg bg-sky-50 p-3 text-sm text-sky-900 ring-1 ring-sky-200">{result.weatherNote}</p>
+
+      <div className="space-y-4">
+        {result.results.map((crop) => <CropCard key={crop.name} crop={crop} />)}
+      </div>
+
+      <p className="rounded-lg bg-amber-50 p-4 text-sm text-amber-900 ring-1 ring-amber-200">{result.disclaimer}</p>
+    </div>
+  )
+}

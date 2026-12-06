@@ -6,7 +6,11 @@ import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import FarmFormPage from './pages/FarmFormPage.jsx'
 import ResultsPage from './pages/ResultsPage.jsx'
-import AdminPage from './pages/AdminPage.jsx'
+import AdminLayout from './components/AdminLayout.jsx'
+import AdminOverviewPage from './pages/admin/AdminOverviewPage.jsx'
+import AdminUsersPage from './pages/admin/AdminUsersPage.jsx'
+import AdminCropsPage from './pages/admin/AdminCropsPage.jsx'
+import AdminCropEditPage from './pages/admin/AdminCropEditPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 
 export default function App() {
@@ -18,7 +22,13 @@ export default function App() {
         <Route path="register" element={<RegisterPage />} />
         <Route path="farm" element={<RequireAuth><FarmFormPage /></RequireAuth>} />
         <Route path="results" element={<RequireAuth><ResultsPage /></RequireAuth>} />
-        <Route path="admin" element={<RequireAuth role="ADMIN"><AdminPage /></RequireAuth>} />
+        <Route path="admin" element={<RequireAuth role="ADMIN"><AdminLayout /></RequireAuth>}>
+          <Route index element={<AdminOverviewPage />} />
+          <Route path="users" element={<AdminUsersPage />} />
+          <Route path="crops" element={<AdminCropsPage />} />
+          <Route path="crops/new" element={<AdminCropEditPage />} />
+          <Route path="crops/:id" element={<AdminCropEditPage />} />
+        </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

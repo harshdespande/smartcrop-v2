@@ -3,6 +3,7 @@ package com.smartcrop.prices;
 import com.smartcrop.crop.Crop;
 import com.smartcrop.crop.CropRepository;
 import com.smartcrop.prices.DataGovClient.ApiRecord;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -58,9 +59,17 @@ public class PriceFetchService {
 
     @EventListener(ApplicationReadyEvent.class)
     public void onStartup() {
-        if (prices.count() == 0 && client.isConfigured()) {
+        if (client.isConfigured() && !fetchedRecently()) {
             startInBackground("startup");
         }
+    }
+
+    /** True if a good fetch ran in the last 20 hours (so a PC that was off still gets fresh prices on start). */
+    private boolean fetchedRecently() {
+        Instant cutoff = Instant.now().minus(Duration.ofHours(20));
+        return logs.findTop10ByOrderByStartedAtDesc().stream()
+                .anyMatch(l -> ("OK".equals(l.getStatus()) || "PARTIAL".equals(l.getStatus()))
+                        && l.getStartedAt().isAfter(cutoff));
     }
 
     public boolean isRunning() {

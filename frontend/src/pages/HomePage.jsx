@@ -7,7 +7,7 @@ const STEPS = [
   { title: 'Create an account', text: 'Register with your name, email and a password. It is free.' },
   { title: 'Enter your farm details', text: 'Soil type, season, water, irrigation, land area, budget and village.' },
   { title: 'See crops ranked for you', text: 'Every crop gets a score out of 100 and a colour: green, yellow or red.' },
-  { title: 'Read why', text: 'See cost, expected profit, risks and the reason behind every score.' },
+  { title: 'Read why', text: 'See cost, expected profit, risks and the reason behind every score. Ask the chatbot if anything is unclear.' },
 ]
 
 export default function HomePage() {

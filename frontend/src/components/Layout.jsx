@@ -26,6 +26,7 @@ export default function Layout() {
           <nav className="flex flex-wrap items-center gap-1">
             <NavLink to="/" end className={navClass}>Home</NavLink>
             {auth && <NavLink to="/farm" className={navClass}>Check my farm</NavLink>}
+            {auth && <NavLink to="/chat" className={navClass}>Ask SmartCrop</NavLink>}
             {auth?.role === 'ADMIN' && <NavLink to="/admin" className={navClass}>Admin</NavLink>}
             {auth ? (
               <>

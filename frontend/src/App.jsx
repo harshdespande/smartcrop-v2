@@ -12,6 +12,9 @@ import AdminUsersPage from './pages/admin/AdminUsersPage.jsx'
 import AdminCropsPage from './pages/admin/AdminCropsPage.jsx'
 import AdminCropEditPage from './pages/admin/AdminCropEditPage.jsx'
 import AdminPricesPage from './pages/admin/AdminPricesPage.jsx'
+import AdminKnowledgePage from './pages/admin/AdminKnowledgePage.jsx'
+import AdminChatLogPage from './pages/admin/AdminChatLogPage.jsx'
+import ChatPage from './pages/ChatPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 
 export default function App() {
@@ -23,6 +26,7 @@ export default function App() {
         <Route path="register" element={<RegisterPage />} />
         <Route path="farm" element={<RequireAuth><FarmFormPage /></RequireAuth>} />
         <Route path="results" element={<RequireAuth><ResultsPage /></RequireAuth>} />
+        <Route path="chat" element={<RequireAuth><ChatPage /></RequireAuth>} />
         <Route path="admin" element={<RequireAuth role="ADMIN"><AdminLayout /></RequireAuth>}>
           <Route index element={<AdminOverviewPage />} />
           <Route path="users" element={<AdminUsersPage />} />
@@ -30,6 +34,8 @@ export default function App() {
           <Route path="crops/new" element={<AdminCropEditPage />} />
           <Route path="crops/:id" element={<AdminCropEditPage />} />
           <Route path="prices" element={<AdminPricesPage />} />
+          <Route path="knowledge" element={<AdminKnowledgePage />} />
+          <Route path="chats" element={<AdminChatLogPage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>

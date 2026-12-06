@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { api } from '../lib/api.js'
 import { dateIN, rupees } from '../lib/format.js'
 import { ErrorBox } from '../components/FormField.jsx'
+import { cropIcon } from '../lib/cropIcons.js'
 
 const STAGE_COLOR = {
   prep: 'bg-amber-400',
@@ -74,7 +75,7 @@ export default function PlanPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <Link to="/results" className="text-sm font-semibold text-green-700 hover:underline print:hidden">← Back to results</Link>
-          <h1 className="mt-1 text-2xl font-bold">Cultivation plan: {plan?.crop ?? crop}</h1>
+          <h1 className="mt-1 text-2xl font-bold"><span aria-hidden="true">{cropIcon(plan?.crop ?? crop)}</span> Cultivation plan: {plan?.crop ?? crop}</h1>
           {plan && (
             <p className="mt-1 text-stone-600">
               {plan.areaAcres} acres · total cost {rupees(plan.totalCost)} · about {plan.durationDays} days from sowing to harvest

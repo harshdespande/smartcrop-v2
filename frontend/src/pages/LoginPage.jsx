@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth.js'
 import { ErrorBox, PrimaryButton, TextInput } from '../components/FormField.jsx'
+import FarmScene from '../components/FarmScene.jsx'
 
 export default function LoginPage() {
   const { login } = useAuth()
@@ -28,7 +29,9 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md rounded-xl bg-white p-8 shadow-sm ring-1 ring-stone-200">
+    <div className="mx-auto grid max-w-4xl overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-stone-200 md:grid-cols-2">
+      <FarmScene className="hidden h-full w-full md:block" />
+      <div className="p-8">
       <h1 className="text-2xl font-bold">Log in</h1>
       <form onSubmit={handleSubmit} className="mt-6 space-y-4">
         <TextInput label="Email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -39,6 +42,7 @@ export default function LoginPage() {
       <p className="mt-6 text-sm text-stone-600">
         New here? <Link to="/register" className="font-semibold text-green-700 hover:underline">Create an account</Link>
       </p>
+      </div>
     </div>
   )
 }

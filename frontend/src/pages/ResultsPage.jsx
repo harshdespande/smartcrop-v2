@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import RatingBadge from '../components/RatingBadge.jsx'
 import { IRRIGATION, SEASONS, SOILS, WATER, labelOf } from '../lib/options.js'
 import { dateIN, rupees } from '../lib/format.js'
+import { cropIcon } from '../lib/cropIcons.js'
 
 const RISK_STYLE = {
   low: 'bg-green-50 text-green-800 ring-green-200',
@@ -152,6 +153,7 @@ function CropCard({ crop, quote, input }) {
         <span className="flex h-9 w-9 items-center justify-center rounded-full bg-stone-100 font-bold text-stone-700">
           {crop.rank}
         </span>
+        <span className="text-3xl" aria-hidden="true">{cropIcon(crop.name)}</span>
         <h2 className="text-lg font-bold">{crop.name}</h2>
         <span className="text-lg font-semibold text-stone-600">{crop.score}/100</span>
         <RatingBadge rating={crop.rating} label={crop.feasible ? undefined : 'Not possible now'} />

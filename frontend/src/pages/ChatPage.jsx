@@ -26,7 +26,8 @@ function Message({ m }) {
     )
   }
   return (
-    <div className="flex justify-start">
+    <div className="flex items-start justify-start gap-2">
+      <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-green-100 text-lg" aria-hidden="true">🌱</span>
       <div className={`max-w-[85%] rounded-2xl rounded-bl-sm px-4 py-3 shadow-sm ring-1 ${
         m.error ? 'bg-red-50 ring-red-200 text-red-800' : m.found === false ? 'bg-amber-50 ring-amber-200 text-amber-900' : 'bg-white ring-stone-200'
       }`}>

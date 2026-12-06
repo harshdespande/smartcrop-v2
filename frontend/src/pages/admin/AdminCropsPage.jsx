@@ -4,6 +4,7 @@ import { useApiGet } from '../../lib/useApiGet.js'
 import { needsSource, splitList } from '../../lib/cropForm.js'
 import { SEASONS, labelOf } from '../../lib/options.js'
 import { rupees } from '../../lib/format.js'
+import { cropIcon } from '../../lib/cropIcons.js'
 
 export default function AdminCropsPage() {
   const { data, error, loading } = useApiGet('/api/admin/crops')
@@ -39,6 +40,7 @@ export default function AdminCropsPage() {
               {data.map((c) => (
                 <tr key={c.id} className={`border-t border-stone-100 ${c.active ? '' : 'bg-stone-50 text-stone-400'}`}>
                   <td className="px-3 py-3 font-medium">
+                    <span className="mr-1.5" aria-hidden="true">{cropIcon(c.name)}</span>
                     {c.name}
                     {!c.active && <span className="ml-2 rounded-full bg-stone-200 px-2 py-0.5 text-xs text-stone-600">Off</span>}
                   </td>

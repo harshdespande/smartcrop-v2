@@ -15,6 +15,8 @@ import AdminPricesPage from './pages/admin/AdminPricesPage.jsx'
 import AdminKnowledgePage from './pages/admin/AdminKnowledgePage.jsx'
 import AdminChatLogPage from './pages/admin/AdminChatLogPage.jsx'
 import ChatPage from './pages/ChatPage.jsx'
+import PlanPage from './pages/PlanPage.jsx'
+import AdminReportsPage from './pages/admin/AdminReportsPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 
 export default function App() {
@@ -27,6 +29,7 @@ export default function App() {
         <Route path="farm" element={<RequireAuth><FarmFormPage /></RequireAuth>} />
         <Route path="results" element={<RequireAuth><ResultsPage /></RequireAuth>} />
         <Route path="chat" element={<RequireAuth><ChatPage /></RequireAuth>} />
+        <Route path="plan/:crop" element={<RequireAuth><PlanPage /></RequireAuth>} />
         <Route path="admin" element={<RequireAuth role="ADMIN"><AdminLayout /></RequireAuth>}>
           <Route index element={<AdminOverviewPage />} />
           <Route path="users" element={<AdminUsersPage />} />
@@ -36,6 +39,7 @@ export default function App() {
           <Route path="prices" element={<AdminPricesPage />} />
           <Route path="knowledge" element={<AdminKnowledgePage />} />
           <Route path="chats" element={<AdminChatLogPage />} />
+          <Route path="reports" element={<AdminReportsPage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>

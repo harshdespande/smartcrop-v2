@@ -18,7 +18,7 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="bg-green-700 shadow">
+      <header className="bg-green-700 shadow print:hidden">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-3">
           <Link to="/" className="text-xl font-bold text-white">
             🌱 SmartCrop

@@ -13,7 +13,7 @@ import java.util.Map;
 
 public final class CropCsv {
 
-    public record Row(CropProfile profile, String marathiName, String source, String sourceYear) {
+    public record Row(CropProfile profile, String marathiName, String source, String sourceYear, String marketNames) {
     }
 
     private CropCsv() {
@@ -58,7 +58,8 @@ public final class CropCsv {
                         v.get("price_volatility"),
                         v.get("weather_sensitivity"),
                         Integer.parseInt(v.get("duration_days")));
-                rows.add(new Row(profile, v.get("marathi_name"), v.get("source"), v.get("source_year")));
+                rows.add(new Row(profile, v.get("marathi_name"), v.get("source"), v.get("source_year"),
+                        v.get("market_names")));
             }
         }
         return rows;

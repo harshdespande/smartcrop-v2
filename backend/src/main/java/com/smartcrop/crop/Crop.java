@@ -69,6 +69,9 @@ public class Crop {
     @Column(name = "source_year", length = 50)
     private String sourceYear;
 
+    @Column(name = "market_names", length = 255)
+    private String marketNames;
+
     @Column(nullable = false)
     private boolean active = true;
 
@@ -98,6 +101,7 @@ public class Crop {
         c.setDurationDays(p.durationDays());
         c.setSource(row.source());
         c.setSourceYear(row.sourceYear());
+        c.setMarketNames(row.marketNames());
         c.setActive(true);
         return c;
     }

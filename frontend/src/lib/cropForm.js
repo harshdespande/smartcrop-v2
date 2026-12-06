@@ -18,6 +18,7 @@ export const EMPTY_CROP = {
   durationDays: '',
   source: '',
   sourceYear: '',
+  marketNames: '',
   active: true,
 }
 
@@ -35,6 +36,7 @@ export function cropToForm(crop) {
     seasons: splitList(crop.seasons),
     source: crop.source ?? '',
     sourceYear: crop.sourceYear ?? '',
+    marketNames: splitList(crop.marketNames).join(', '),
   }
 }
 
@@ -57,6 +59,7 @@ export function formToRequest(form) {
     durationDays: Number(form.durationDays),
     source: form.source,
     sourceYear: form.sourceYear,
+    marketNames: form.marketNames,
     active: form.active,
   }
 }

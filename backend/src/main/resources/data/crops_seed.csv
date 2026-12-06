@@ -1,16 +1,16 @@
-name,marathi_name,ideal_soils,ok_soils,seasons,temp_min,temp_max,water_need,cost_per_acre,yield_q_per_acre,price_per_q,demand,price_volatility,weather_sensitivity,duration_days,source,source_year
-Tomato,टोमॅटो,loamy|sandy_loam,black|red,rainy|winter|summer,18,30,medium,60000,100,1200,high,high,medium,120,SmartCrop v1 seed data (indicative; to verify),to verify
-Onion,कांदा,loamy|black,sandy_loam|clay,winter|rainy,13,30,medium,45000,100,1500,high,high,medium,130,SmartCrop v1 seed data (indicative; to verify),to verify
-Brinjal,वांगी,loamy|sandy_loam,black|clay|red,rainy|winter|summer,20,32,medium,40000,120,1200,medium,medium,low,150,SmartCrop v1 seed data (indicative; to verify),to verify
-Okra,भेंडी,sandy_loam|loamy,black|red,summer|rainy,22,35,medium,30000,50,2000,high,medium,low,100,SmartCrop v1 seed data (indicative; to verify),to verify
-Green Chilli,हिरवी मिरची,loamy|black,sandy_loam|red,rainy|winter,20,30,medium,50000,60,2500,high,high,medium,150,SmartCrop v1 seed data (indicative; to verify),to verify
-Cabbage,कोबी,loamy|clay,sandy_loam|black,winter,15,25,medium,35000,120,800,medium,high,medium,90,SmartCrop v1 seed data (indicative; to verify),to verify
-Cauliflower,फुलकोबी,loamy|clay,sandy_loam|black,winter,15,25,medium,40000,80,1200,medium,high,high,100,SmartCrop v1 seed data (indicative; to verify),to verify
-Cucumber,काकडी,sandy_loam|loamy,red|sandy,summer|rainy,20,32,high,30000,60,1200,medium,medium,medium,70,SmartCrop v1 seed data (indicative; to verify),to verify
-Bottle Gourd,दुधी भोपळा,sandy_loam|loamy,black|red,summer|rainy,24,35,medium,25000,80,800,medium,medium,low,90,SmartCrop v1 seed data (indicative; to verify),to verify
-Spinach,पालक,loamy,sandy_loam|clay|black,winter|rainy,15,28,medium,15000,40,1000,medium,low,low,45,SmartCrop v1 seed data (indicative; to verify),to verify
-Potato,बटाटा,sandy_loam|loamy,red|sandy,winter,15,25,medium,70000,100,1100,high,medium,medium,110,SmartCrop v1 seed data (indicative; to verify),to verify
-Soybean,सोयाबीन,black|loamy,clay|red,rainy,20,32,low,18000,9,4600,medium,low,medium,100,SmartCrop v1 seed data (indicative; to verify),to verify
-Groundnut,भुईमूग,sandy_loam|red,loamy|black|sandy,rainy|summer,22,33,low,25000,10,6000,medium,low,medium,110,SmartCrop v1 seed data (indicative; to verify),to verify
-Wheat,गहू,loamy|clay|black,sandy_loam,winter,12,25,medium,22000,16,2400,high,low,low,120,SmartCrop v1 seed data (indicative; to verify),to verify
-Jowar,ज्वारी,black|loamy,red|sandy_loam|clay,rainy|winter,20,35,low,15000,10,3000,medium,low,low,110,SmartCrop v1 seed data (indicative; to verify),to verify
+name,marathi_name,ideal_soils,ok_soils,seasons,temp_min,temp_max,water_need,cost_per_acre,yield_q_per_acre,price_per_q,demand,price_volatility,weather_sensitivity,duration_days,source,source_year,market_names
+Tomato,टोमॅटो,loamy|sandy_loam,black|red,rainy|winter|summer,18,30,medium,60000,100,1200,high,high,medium,120,SmartCrop v1 seed data (indicative; to verify),to verify,Tomato
+Onion,कांदा,loamy|black,sandy_loam|clay,winter|rainy,13,30,medium,45000,100,1500,high,high,medium,130,SmartCrop v1 seed data (indicative; to verify),to verify,Onion
+Brinjal,वांगी,loamy|sandy_loam,black|clay|red,rainy|winter|summer,20,32,medium,40000,120,1200,medium,medium,low,150,SmartCrop v1 seed data (indicative; to verify),to verify,Brinjal
+Okra,भेंडी,sandy_loam|loamy,black|red,summer|rainy,22,35,medium,30000,50,2000,high,medium,low,100,SmartCrop v1 seed data (indicative; to verify),to verify,Bhindi(Ladies Finger)|Ladies Finger
+Green Chilli,हिरवी मिरची,loamy|black,sandy_loam|red,rainy|winter,20,30,medium,50000,60,2500,high,high,medium,150,SmartCrop v1 seed data (indicative; to verify),to verify,Green Chilli
+Cabbage,कोबी,loamy|clay,sandy_loam|black,winter,15,25,medium,35000,120,800,medium,high,medium,90,SmartCrop v1 seed data (indicative; to verify),to verify,Cabbage
+Cauliflower,फुलकोबी,loamy|clay,sandy_loam|black,winter,15,25,medium,40000,80,1200,medium,high,high,100,SmartCrop v1 seed data (indicative; to verify),to verify,Cauliflower
+Cucumber,काकडी,sandy_loam|loamy,red|sandy,summer|rainy,20,32,high,30000,60,1200,medium,medium,medium,70,SmartCrop v1 seed data (indicative; to verify),to verify,Cucumbar(Kheera)
+Bottle Gourd,दुधी भोपळा,sandy_loam|loamy,black|red,summer|rainy,24,35,medium,25000,80,800,medium,medium,low,90,SmartCrop v1 seed data (indicative; to verify),to verify,Bottle gourd
+Spinach,पालक,loamy,sandy_loam|clay|black,winter|rainy,15,28,medium,15000,40,1000,medium,low,low,45,SmartCrop v1 seed data (indicative; to verify),to verify,Spinach
+Potato,बटाटा,sandy_loam|loamy,red|sandy,winter,15,25,medium,70000,100,1100,high,medium,medium,110,SmartCrop v1 seed data (indicative; to verify),to verify,Potato
+Soybean,सोयाबीन,black|loamy,clay|red,rainy,20,32,low,18000,9,4600,medium,low,medium,100,SmartCrop v1 seed data (indicative; to verify),to verify,Soyabean
+Groundnut,भुईमूग,sandy_loam|red,loamy|black|sandy,rainy|summer,22,33,low,25000,10,6000,medium,low,medium,110,SmartCrop v1 seed data (indicative; to verify),to verify,Groundnut
+Wheat,गहू,loamy|clay|black,sandy_loam,winter,12,25,medium,22000,16,2400,high,low,low,120,SmartCrop v1 seed data (indicative; to verify),to verify,Wheat
+Jowar,ज्वारी,black|loamy,red|sandy_loam|clay,rainy|winter,20,35,low,15000,10,3000,medium,low,low,110,SmartCrop v1 seed data (indicative; to verify),to verify,Jowar(Sorghum)

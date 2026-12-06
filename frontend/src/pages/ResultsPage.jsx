@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import RatingBadge from '../components/RatingBadge.jsx'
 import { IRRIGATION, SEASONS, SOILS, WATER, labelOf } from '../lib/options.js'
-import { rupees } from '../lib/format.js'
+import { dateIN, rupees } from '../lib/format.js'
 
 const RISK_STYLE = {
   low: 'bg-green-50 text-green-800 ring-green-200',
@@ -56,7 +56,30 @@ function NoFitNotice({ input, result }) {
   )
 }
 
-function CropCard({ crop }) {
+const BASIS_STYLE = {
+  district: 'bg-green-100 text-green-800',
+  state: 'bg-sky-100 text-sky-800',
+  india: 'bg-sky-100 text-sky-800',
+  indicative: 'bg-amber-100 text-amber-800',
+}
+
+const BASIS_LABEL = { district: 'Your district', state: 'State', india: 'India', indicative: 'Indicative' }
+
+function PriceLine({ quote }) {
+  if (!quote) return null
+  const markets = quote.markets ? ` (${quote.markets} ${quote.markets === 1 ? 'market' : 'markets'})` : ''
+  const date = quote.date ? `, ${dateIN(quote.date)}` : ''
+  return (
+    <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-stone-600">
+      <span className={`rounded-full px-2 py-0.5 font-semibold ${BASIS_STYLE[quote.basis] ?? BASIS_STYLE.indicative}`}>
+        {BASIS_LABEL[quote.basis] ?? quote.basis} price
+      </span>
+      {rupees(quote.pricePerQ)} per quintal from {quote.label}{date}{markets}.
+    </p>
+  )
+}
+
+function CropCard({ crop, quote }) {
   const [open, setOpen] = useState(false)
   const e = crop.economics
 
@@ -87,6 +110,8 @@ function CropCard({ crop }) {
         <Stat label="Expected profit" value={rupees(e.profit)} note={`₹${e.returnPerRupee} per ₹1 spent`} />
         <Stat label="Profit range" value={`${rupees(e.profitLow)} to ${rupees(e.profitHigh)}`} note={`If price moves ±${e.priceSwingPct}%`} />
       </div>
+
+      <PriceLine quote={quote} />
 
       <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
         <span className="text-stone-500">Risks:</span>
@@ -148,6 +173,7 @@ export default function ResultsPage() {
     `${input.areaAcres} acres`,
     `Budget ${rupees(Number(input.budget))}`,
   ]
+  if (input.district) chips.push(`${input.district} district`)
   if (input.village) chips.push(input.village)
 
   return (
@@ -174,10 +200,13 @@ export default function ResultsPage() {
 
       <NoFitNotice input={input} result={result} />
 
-      <p className="rounded-lg bg-sky-50 p-3 text-sm text-sky-900 ring-1 ring-sky-200">{result.weatherNote}</p>
+      <div className="space-y-1 rounded-lg bg-sky-50 p-3 text-sm text-sky-900 ring-1 ring-sky-200">
+        <p>{result.weatherNote}</p>
+        {result.priceNote && <p>{result.priceNote}</p>}
+      </div>
 
       <div className="space-y-4">
-        {result.results.map((crop) => <CropCard key={crop.name} crop={crop} />)}
+        {result.results.map((crop) => <CropCard key={crop.name} crop={crop} quote={result.prices?.[crop.name]} />)}
       </div>
 
       <p className="rounded-lg bg-amber-50 p-4 text-sm text-amber-900 ring-1 ring-amber-200">{result.disclaimer}</p>

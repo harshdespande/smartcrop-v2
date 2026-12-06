@@ -17,5 +17,6 @@ public record RecommendRequest(
                 message = "must be one of rainfed, well, canal, drip") String irrigation,
         @NotNull @DecimalMin("0.1") @DecimalMax("1000") Double areaAcres,
         @NotNull @DecimalMin("1000") @DecimalMax("100000000") Double budget,
+        @Size(max = 60) String district,
         @Size(max = 100) String village) {
 }

@@ -45,6 +45,7 @@ public final class AdminDtos {
             @NotNull @Min(15) @Max(730) Integer durationDays,
             @Size(max = 255) String source,
             @Size(max = 50) String sourceYear,
+            @Size(max = 255) String marketNames,
             @NotNull Boolean active) {
     }
 }

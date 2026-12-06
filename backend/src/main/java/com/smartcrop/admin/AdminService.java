@@ -5,6 +5,7 @@ import com.smartcrop.admin.AdminDtos.Stats;
 import com.smartcrop.admin.AdminDtos.UserView;
 import com.smartcrop.crop.Crop;
 import com.smartcrop.crop.CropRepository;
+import com.smartcrop.prices.PriceMath;
 import com.smartcrop.user.Role;
 import com.smartcrop.user.User;
 import com.smartcrop.user.UserRepository;
@@ -106,6 +107,7 @@ public class AdminService {
         crop.setDurationDays(req.durationDays());
         crop.setSource(blankToNull(req.source()));
         crop.setSourceYear(blankToNull(req.sourceYear()));
+        crop.setMarketNames(blankToNull(String.join("|", PriceMath.names(req.marketNames()))));
         crop.setActive(req.active());
     }
 

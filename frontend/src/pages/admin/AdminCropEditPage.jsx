@@ -119,7 +119,7 @@ function CropForm({ id, initial }) {
       <div className="grid gap-4 sm:grid-cols-3">
         <TextInput label="Cost per acre (₹)" type="number" min="1" value={form.costPerAcre} onChange={setInput('costPerAcre')} />
         <TextInput label="Yield (quintals per acre)" type="number" min="0.1" step="0.1" value={form.yieldQPerAcre} onChange={setInput('yieldQPerAcre')} />
-        <TextInput label="Price per quintal (₹)" type="number" min="1" value={form.pricePerQ} onChange={setInput('pricePerQ')} />
+        <TextInput label="Indicative price per quintal (₹)" type="number" min="1" value={form.pricePerQ} onChange={setInput('pricePerQ')} />
       </div>
       {Number.isFinite(profitPerAcre) && form.costPerAcre !== '' && (
         <p className={`text-sm ${profitPerAcre > 0 ? 'text-green-700' : 'text-red-700'}`}>
@@ -133,6 +133,10 @@ function CropForm({ id, initial }) {
         <LevelSelect label="Price volatility" value={form.priceVolatility} onChange={set('priceVolatility')} />
         <LevelSelect label="Weather sensitivity" value={form.weatherSensitivity} onChange={set('weatherSensitivity')} />
       </div>
+
+      <TextInput label="Mandi names (Agmarknet commodity names, comma separated)" maxLength={255}
+        hint="Must match data.gov.in exactly, for example: Bhindi(Ladies Finger), Ladies Finger"
+        value={form.marketNames} onChange={setInput('marketNames')} />
 
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="sm:col-span-2">

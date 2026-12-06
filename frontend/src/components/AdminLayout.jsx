@@ -15,6 +15,7 @@ export default function AdminLayout() {
           <NavLink to="/admin" end className={tabClass}>Overview</NavLink>
           <NavLink to="/admin/users" className={tabClass}>Users</NavLink>
           <NavLink to="/admin/crops" className={tabClass}>Crops</NavLink>
+          <NavLink to="/admin/prices" className={tabClass}>Prices</NavLink>
         </nav>
       </div>
       <Outlet />

@@ -17,4 +17,9 @@ public record CropProfile(
         String priceVolatility,
         String weatherSensitivity,
         int durationDays) {
+
+    public CropProfile withPrice(double newPricePerQ) {
+        return new CropProfile(name, idealSoils, okSoils, seasons, tempMin, tempMax, waterNeed, costPerAcre,
+                yieldQPerAcre, newPricePerQ, demand, priceVolatility, weatherSensitivity, durationDays);
+    }
 }

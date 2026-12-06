@@ -11,6 +11,7 @@ import AdminOverviewPage from './pages/admin/AdminOverviewPage.jsx'
 import AdminUsersPage from './pages/admin/AdminUsersPage.jsx'
 import AdminCropsPage from './pages/admin/AdminCropsPage.jsx'
 import AdminCropEditPage from './pages/admin/AdminCropEditPage.jsx'
+import AdminPricesPage from './pages/admin/AdminPricesPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 
 export default function App() {
@@ -28,6 +29,7 @@ export default function App() {
           <Route path="crops" element={<AdminCropsPage />} />
           <Route path="crops/new" element={<AdminCropEditPage />} />
           <Route path="crops/:id" element={<AdminCropEditPage />} />
+          <Route path="prices" element={<AdminPricesPage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>

@@ -26,6 +26,13 @@ export const IRRIGATION = [
   { value: 'drip', label: 'Drip', hint: 'Drip lines, saves water' },
 ]
 
+export const DISTRICTS = [
+  'Ahilyanagar', 'Akola', 'Amarawati', 'Beed', 'Bhandara', 'Buldhana', 'Chandrapur', 'Chattrapati Sambhajinagar',
+  'Dharashiv', 'Dhule', 'Gadchiroli', 'Gondiya', 'Hingoli', 'Jalgaon', 'Jalna', 'Kolhapur', 'Latur', 'Mumbai',
+  'Nagpur', 'Nanded', 'Nandurbar', 'Nashik', 'Palghar', 'Parbhani', 'Pune', 'Raigad', 'Ratnagiri', 'Sangli',
+  'Satara', 'Solapur', 'Thane', 'Wardha', 'Washim', 'Yavatmal',
+]
+
 export const WEIGHTS = [
   { key: 'soil', label: 'Soil', weight: 25, text: 'Does the crop suit your soil type?' },
   { key: 'weather', label: 'Weather', weight: 20, text: 'Is it the right season and temperature?' },

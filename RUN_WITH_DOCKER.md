@@ -47,15 +47,15 @@ Open http://localhost:3000 and log in with ADMIN_EMAIL and ADMIN_PASSWORD
 (or with the copied data's own accounts if you used step 4).
 
 ## Everyday use
-- Stop: Ctrl + C, then: docker compose down
+- Stop: Ctrl + C, then: docker compose --env-file backend/.env down
 - Start again (no rebuild): docker compose --env-file backend/.env up
 - After pulling new code: docker compose --env-file backend/.env up --build
-- Wipe the Docker database and start fresh: docker compose down -v
+- Wipe the Docker database and start fresh: docker compose --env-file backend/.env down -v
 
 ## Problems
 - "port is already allocated": something else uses 8080 or 3000. Stop it (for example a local
   "mvnw spring-boot:run" or another app) and start again.
 - Backend says Access denied for user: you changed DB passwords after the first start.
-  Run docker compose down -v (wipes Docker data) and start again.
+  Run docker compose --env-file backend/.env down -v (wipes Docker data) and start again.
 - Windows build error "mvnw: not found" or "\r": run git config --global core.autocrlf false,
   delete the folder, clone again.
